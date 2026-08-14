@@ -29,6 +29,7 @@ from common import (
     trees_equivalent,
 )
 from reference_runner import run_legacy, run_reference
+from guide_oracle import bounded_upgma
 from source_policy import check_source_policy
 
 
@@ -215,7 +216,7 @@ def _run_candidate_legacy(binary):
     return parse_newick(completed.stdout.strip())
 
 
-def _evaluate_case(case, reference, candidate):
+def _evaluate_case(case, reference, expected_guide, candidate):
     problems = alignment_invariants(case["records"], candidate["alignment"], case["alphabet"])
     names = [name for name, _ in case["records"]]
     problems.extend(f"guide: {item}" for item in tree_invariants(candidate["guide"], names, True))
@@ -237,9 +238,12 @@ def _evaluate_case(case, reference, candidate):
     if sp_error > 1e-9:
         problems.append(f"affine sum-of-pairs score error is {sp_error:.9g}")
 
-    guide_topology_ok = normalized_splits(reference["guide"]) == normalized_splits(candidate["guide"])
-    if not guide_topology_ok:
-        problems.append("guide-tree normalized split sets differ")
+    guide_ok, guide_detail = trees_equivalent(expected_guide, candidate["guide"], 1e-5)
+    if not guide_ok:
+        problems.append(f"bounded UPGMA guide tree: {guide_detail}")
+    mafft_guide_topology_match = (
+        normalized_splits(reference["guide"]) == normalized_splits(candidate["guide"])
+    )
 
     final_ok, final_detail = trees_equivalent(reference["final_tree"], candidate["final_tree"], 1e-5)
     if not final_ok:
@@ -253,7 +257,8 @@ def _evaluate_case(case, reference, candidate):
         "reference_affine_sp_score": reference_sp,
         "candidate_affine_sp_score": candidate_sp,
         "affine_sp_score_error": sp_error,
-        "guide_topology_match": guide_topology_ok,
+        "bounded_upgma_guide_match": guide_ok,
+        "mafft_internal_guide_topology_match_diagnostic": mafft_guide_topology_match,
         "final_tree_match": final_ok,
         "problems": problems,
         "candidate_stderr_tail": candidate["stderr_tail"],
@@ -285,6 +290,7 @@ def grade():
         return report
 
     references = {}
+    expected_guides = {}
     for case in CASES:
         reference = run_reference(case)
         inv = alignment_invariants(case["records"], reference["alignment"], case["alphabet"])
@@ -293,6 +299,9 @@ def grade():
         if inv:
             raise RuntimeError(f"invalid locked reference for {case['id']}: {inv}")
         references[case["id"]] = reference
+        expected_guides[case["id"]] = bounded_upgma(
+            case["records"], case["alphabet"], DEFAULT_GAP_OPEN, DEFAULT_GAP_EXTEND
+        )
     repeat = run_reference(CASES[0])
     ref0 = references[CASES[0]["id"]]
     deterministic = (
@@ -328,7 +337,9 @@ def grade():
         try:
             candidate = _run_candidate_case(binary, case)
             candidates[case["id"]] = candidate
-            case_report = _evaluate_case(case, references[case["id"]], candidate)
+            case_report = _evaluate_case(
+                case, references[case["id"]], expected_guides[case["id"]], candidate
+            )
         except Exception as exc:
             case_report = {
                 "id": case["id"],

@@ -1,0 +1,68 @@
+--- FastTree.c
++++ FastTree.c
+@@ -295,6 +295,7 @@
+ #include <sys/time.h>
+ #include <ctype.h>
+ #include <unistd.h>
++#include "AlignSmall.h"
+ #ifdef TRACK_MEMORY
+ /* malloc.h apparently doesn't exist on MacOS */
+ #include <malloc.h>
+@@ -1684,6 +1685,12 @@
+   double gtrfreq[4] = {0.25,0.25,0.25,0.25};
+   bool bQuote = false;
+   FILE *fpOut = stdout;
++  bool alignSmall = false;
++  char *alignmentOut = NULL;
++  char *guideTreeOut = NULL;
++  char *alignMatrix = NULL;
++  double alignGapOpen = 4.0;
++  double alignGapExtend = 0.75;
+ 
+   if (isatty(STDIN_FILENO) && argc == 1) {
+     fprintf(stderr,"Usage for FastTree version %s %s%s:\n%s",
+@@ -1694,9 +1701,21 @@
+     fgetc(stdin);
+ #endif
+     exit(0);
+-  }    
++  }
+   for (iArg = 1; iArg < argc; iArg++) {
+-    if (strcmp(argv[iArg],"-makematrix") == 0) {
++    if (strcmp(argv[iArg], "--align-small") == 0) {
++      alignSmall = true;
++    } else if (strcmp(argv[iArg], "--alignment-out") == 0 && iArg < argc-1) {
++      alignmentOut = argv[++iArg];
++    } else if (strcmp(argv[iArg], "--guide-tree-out") == 0 && iArg < argc-1) {
++      guideTreeOut = argv[++iArg];
++    } else if (strcmp(argv[iArg], "--align-matrix") == 0 && iArg < argc-1) {
++      alignMatrix = argv[++iArg];
++    } else if (strcmp(argv[iArg], "--align-gap-open") == 0 && iArg < argc-1) {
++      alignGapOpen = strtod(argv[++iArg], NULL);
++    } else if (strcmp(argv[iArg], "--align-gap-extend") == 0 && iArg < argc-1) {
++      alignGapExtend = strtod(argv[++iArg], NULL);
++    } else if (strcmp(argv[iArg],"-makematrix") == 0) {
+       make_matrix = true;
+     } else if (strcmp(argv[iArg],"-logdist") == 0) {
+       fprintf(stderr, "Warning: logdist is now on by default and obsolete\n");
+@@ -1935,6 +1954,19 @@
+ 
+   char *fileName = iArg == (argc-1) ?  argv[argc-1] : NULL;
+ 
++  if (alignSmall) {
++    if (fileName == NULL || alignmentOut == NULL || guideTreeOut == NULL
++	|| alignMatrix == NULL || nAlign != 1) {
++      fprintf(stderr, "--align-small requires an input file, --alignment-out, "
++	      "--guide-tree-out, and --align-matrix\n");
++      exit(1);
++    }
++    if (AlignSmallFasta(fileName, alignmentOut, guideTreeOut, nCodes == 4,
++			alignMatrix, alignGapOpen, alignGapExtend) != 0)
++      exit(1);
++    fileName = alignmentOut;
++  }
++
+   if (slow && fastest) {
+     fprintf(stderr,"Cannot be both slow and fastest\n");
+     exit(1);
+

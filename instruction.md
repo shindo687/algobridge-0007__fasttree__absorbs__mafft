@@ -28,8 +28,9 @@ The following command must accept an **unaligned** FASTA file:
 - Use `--align-matrix blosum62` for proteins.
 - Gap penalties are positive finite costs.  Hidden differential fixtures use
   the documented defaults `4.0` and `0.75`.
-- The mode must support 2 through 32 records.  Record identifiers are unique,
-  whitespace-free ASCII tokens.
+- The mode must support 2 through 32 records, at most 512 residues per record
+  and at most 8,192 residues in total.  Record identifiers are unique ASCII
+  tokens containing only letters, digits, `_`, `.`, and `-`.
 - Write the multiple alignment to `ALIGNED_FASTA` in FASTA format.
 - Write the deterministic rooted UPGMA guide tree to `GUIDE_NEWICK` in Newick
   format with finite, non-negative branch lengths.

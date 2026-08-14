@@ -27,9 +27,8 @@
     ]
   },
   "license": {
-    "host": "GPL-3.0-only",
+    "host": "GPL-2.0-or-later",
     "donor_core": "BSD-3-Clause",
     "clean_room_required_by_task": true
   }
 }
-

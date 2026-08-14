@@ -21,7 +21,7 @@ RUN echo "ef088b6b1730cf919de22ff61e93f8a34b8b87ddf322d89fc5483d31379aeea1  /opt
     && /opt/reference-tools/mafft/bin/mafft --version \
     && /opt/reference-tools/FastTree -help >/dev/null 2>&1
 
-COPY common.py cases.py reference_runner.py source_policy.py grader.py test.sh /tests/
+COPY common.py cases.py guide_oracle.py reference_runner.py source_policy.py grader.py test.sh /tests/
 
 RUN chmod 0755 /tests/test.sh /tests/grader.py /tests/reference_runner.py \
     && chown -R root:root /tests /opt/pristine-host /opt/reference-mafft-source \
@@ -35,4 +35,3 @@ ENV PYTHONNOUSERSITE=1
 ENV LC_ALL=C.UTF-8
 ENV LANG=C.UTF-8
 WORKDIR /testbed
-
