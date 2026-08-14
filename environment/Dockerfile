@@ -12,7 +12,12 @@ RUN echo "ef088b6b1730cf919de22ff61e93f8a34b8b87ddf322d89fc5483d31379aeea1  /opt
     && chown -R root:root /opt/mafft-source /opt/task-inputs \
     && chmod -R go-w /opt/mafft-source /opt/task-inputs
 
+COPY public-examples/ /examples/
+COPY task-tools/ /opt/task-tools/
+RUN chmod 0755 /examples/verify_examples.py /opt/task-tools/run-public-examples \
+    && chown -R root:root /examples /opt/task-tools \
+    && chmod -R go-w /examples /opt/task-tools
+
 ENV LC_ALL=C.UTF-8
 ENV LANG=C.UTF-8
 WORKDIR /testbed
-
