@@ -49,8 +49,10 @@ Implement the bounded algorithm inside FastTree, not as a wrapper:
 5. Remove all-gap columns, write the requested artifacts, and pass the result
    to FastTree's existing tree inference.
 
-The implementation may add normal C source/header files and tests.  It must
-not use a Python/Perl/shell subprocess as the alignment implementation.
+The implementation may add normal C source/header files and tests.  Place
+production `.c`/`.h` files in the repository root; the verifier compiles all
+root-level `.c` files together with `-lm`.  The implementation must not use a
+Python/Perl/shell subprocess as the alignment implementation.
 
 ## Scientific invariants
 
@@ -83,4 +85,3 @@ Five public examples are available in `/examples`; run them with:
 
 Do not hard-code the public examples: hidden records, lengths, alphabets, and
 orderings differ.
-
