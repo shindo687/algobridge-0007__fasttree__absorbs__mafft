@@ -6,6 +6,5 @@ test "$(sha256sum /testbed/FastTree.c | awk '{print $1}')" = \
 install -m 0644 /solution/AlignSmall.c /testbed/AlignSmall.c
 install -m 0644 /solution/AlignSmall.h /testbed/AlignSmall.h
 cd /testbed
-patch --batch --forward -p0 < /solution/fasttree.patch
+python3 /solution/apply_fasttree.py
 gcc -O3 -std=c99 -o FastTree FastTree.c AlignSmall.c -lm
-
