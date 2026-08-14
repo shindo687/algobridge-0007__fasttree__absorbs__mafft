@@ -3,7 +3,7 @@
     "task": {
         "name": "algobridge-0007__fasttree__absorbs__mafft",
         "type": "local",
-        "digest": "sha256:d0577619ccc18aea3ab57567b92855e84f39bdd0901ab3c9c841e2d8db7ec6fa",
+        "digest": "sha256:f584aef7dd74c315886601d054e8aec3f951c954316949f8de051b5a586c0cf0",
         "path": "."
     },
     "install_only": false,

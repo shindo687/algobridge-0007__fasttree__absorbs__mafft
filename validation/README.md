@@ -23,7 +23,7 @@ reports.  `public-examples.txt` records the independent five-example check.
 - Oracle: one completed trial, zero errors/retries, `15/15`, Reward `1.0`;
 - NOP: one completed trial, zero errors/retries, Reward `0.0`;
 - both job locks contain task digest
-  `sha256:d0577619ccc18aea3ab57567b92855e84f39bdd0901ab3c9c841e2d8db7ec6fa`;
+  `sha256:f584aef7dd74c315886601d054e8aec3f951c954316949f8de051b5a586c0cf0`;
 - both artifact manifests record `/testbed` as `ok`.
 
 The `harbor-{oracle,nop}-job-*`, `trial-*`, `artifact-manifest`, and

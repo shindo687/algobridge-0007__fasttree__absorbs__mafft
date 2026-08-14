@@ -1,6 +1,6 @@
 {
     "schema_version": 2,
-    "created_at": "2026-08-14T02:16:53.137121Z",
+    "created_at": "2026-08-14T02:20:46.764785Z",
     "harbor": {
         "version": "0.20.0",
         "is_editable": false
@@ -9,15 +9,15 @@
     "retry": {
         "max_retries": 0,
         "exclude_exceptions": [
-            "AgentSafetyRefusalError",
-            "VerifierTimeoutError",
+            "RewardFileEmptyError",
             "ModelNotFoundError",
-            "AgentAuthenticationError",
-            "RewardFileNotFoundError",
-            "AgentTimeoutError",
             "ApiUsageLimitError",
-            "VerifierOutputParseError",
-            "RewardFileEmptyError"
+            "AgentSafetyRefusalError",
+            "AgentTimeoutError",
+            "RewardFileNotFoundError",
+            "AgentAuthenticationError",
+            "VerifierTimeoutError",
+            "VerifierOutputParseError"
         ],
         "wait_multiplier": 1.0,
         "min_wait_sec": 1.0,
@@ -29,7 +29,7 @@
             "task": {
                 "name": "algobridge-0007__fasttree__absorbs__mafft",
                 "type": "local",
-                "digest": "sha256:d0577619ccc18aea3ab57567b92855e84f39bdd0901ab3c9c841e2d8db7ec6fa",
+                "digest": "sha256:f584aef7dd74c315886601d054e8aec3f951c954316949f8de051b5a586c0cf0",
                 "path": "."
             },
             "install_only": false,

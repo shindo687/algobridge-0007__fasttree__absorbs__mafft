@@ -1,8 +1,8 @@
 {
-    "id": "31847079-1f01-4779-843e-818584fd9be8",
-    "started_at": "2026-08-14T10:16:53.230589",
-    "updated_at": "2026-08-14T10:17:34.241081",
-    "finished_at": "2026-08-14T10:17:34.241081",
+    "id": "4b56c7b5-ef75-4e79-9008-be34bf2ee189",
+    "started_at": "2026-08-14T10:20:47.002423",
+    "updated_at": "2026-08-14T10:21:28.205981",
+    "finished_at": "2026-08-14T10:21:28.205981",
     "n_total_trials": 1,
     "stats": {
         "n_completed_trials": 1,
@@ -24,7 +24,7 @@
                 "reward_stats": {
                     "reward": {
                         "0.0": [
-                            "algobridge-0007__fasttree__absor__bqMKApJ"
+                            "algobridge-0007__fasttree__absor__KDXELzj"
                         ]
                     }
                 },
