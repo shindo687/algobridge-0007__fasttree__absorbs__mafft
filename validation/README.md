@@ -18,6 +18,13 @@ cases distinguish the requested UPGMA algorithm from a plausible shortcut.
 `direct-sequential-near-miss-report.json` are complete machine-readable grader
 reports.  `public-examples.txt` records the independent five-example check.
 
-Formal Harbor Oracle/NOP job and trial results are added only after both runs
-complete without verifier exceptions or retries.
+## Formal Harbor acceptance
 
+- Oracle: one completed trial, zero errors/retries, `15/15`, Reward `1.0`;
+- NOP: one completed trial, zero errors/retries, Reward `0.0`;
+- both job locks contain task digest
+  `sha256:d0577619ccc18aea3ab57567b92855e84f39bdd0901ab3c9c841e2d8db7ec6fa`;
+- both artifact manifests record `/testbed` as `ok`.
+
+The `harbor-{oracle,nop}-job-*`, `trial-*`, `artifact-manifest`, and
+`verifier-report` files are copied verbatim from those formal runs.

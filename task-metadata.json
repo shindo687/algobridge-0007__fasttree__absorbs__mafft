@@ -3,7 +3,7 @@
   "task_id": "algobridge-0007__fasttree__absorbs__mafft",
   "algorithm_question_id": "ALGOBRIDGE-0007",
   "candidate_id": "WFBRIDGE-0345",
-  "authoring_state": "authoring",
+  "authoring_state": "accepted",
   "execution_target": "cpu",
   "title": "FastTree native bounded progressive alignment",
   "domain": "sequence-analysis",
